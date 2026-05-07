@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/digit_background">
+
+    <!-- Static top half -->
+    <TextView
+        android:id="@+id/textTop"
+        android:layout_width="match_parent"
+        android:layout_height="50%"
+        android:layout_gravity="top"
+        android:gravity="bottom|center_horizontal"
+        android:text="0"
+        android:textSize="72sp"
+        android:textColor="@color/white"
+        android:clipToOutline="true" />
+
+    <!-- Static bottom half -->
+    <TextView
+        android:id="@+id/textBottom"
+        android:layout_width="match_parent"
+        android:layout_height="50%"
+        android:layout_gravity="bottom"
+        android:gravity="top|center_horizontal"
+        android:text="0"
+        android:textSize="72sp"
+        android:textColor="@color/digit_bottom"
+        android:clipToOutline="true" />
+
+    <!-- Divider line -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_gravity="center_vertical"
+        android:background="@color/divider" />
+
+    <!-- Animated flip top (old value folding down) -->
+    <TextView
+        android:id="@+id/textFlipTop"
+        android:layout_width="match_parent"
+        android:layout_height="50%"
+        android:layout_gravity="top"
+        android:gravity="bottom|center_horizontal"
+        android:text="0"
+        android:textSize="72sp"
+        android:textColor="@color/white"
+        android:visibility="gone" />
+
+    <!-- Animated flip bottom (new value unfolding) -->
+    <TextView
+        android:id="@+id/textFlipBottom"
+        android:layout_width="match_parent"
+        android:layout_height="50%"
+        android:layout_gravity="bottom"
+        android:gravity="top|center_horizontal"
+        android:text="0"
+        android:textSize="72sp"
+        android:textColor="@color/digit_bottom"
+        android:visibility="gone" />
+
+</FrameLayout>

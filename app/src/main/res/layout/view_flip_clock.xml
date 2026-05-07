@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical">
+
+    <com.rohythakur.flipclock.FlipDigitView
+        android:id="@+id/digitHourTens"
+        android:layout_width="72dp"
+        android:layout_height="108dp"
+        android:layout_marginEnd="4dp" />
+
+    <com.rohythakur.flipclock.FlipDigitView
+        android:id="@+id/digitHourUnits"
+        android:layout_width="72dp"
+        android:layout_height="108dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=":"
+        android:textSize="64sp"
+        android:textColor="@color/white"
+        android:layout_marginHorizontal="8dp"
+        android:paddingBottom="8dp" />
+
+    <com.rohythakur.flipclock.FlipDigitView
+        android:id="@+id/digitMinuteTens"
+        android:layout_width="72dp"
+        android:layout_height="108dp"
+        android:layout_marginEnd="4dp" />
+
+    <com.rohythakur.flipclock.FlipDigitView
+        android:id="@+id/digitMinuteUnits"
+        android:layout_width="72dp"
+        android:layout_height="108dp" />
+
+</LinearLayout>
