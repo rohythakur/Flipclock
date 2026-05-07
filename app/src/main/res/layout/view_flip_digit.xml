@@ -1,62 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/digit_background">
+    android:background="@drawable/digit_background"
+    android:clipChildren="true">
 
-    <!-- Static top half -->
+    <!-- Static top half: shows current digit, clipped to top 50% -->
     <TextView
         android:id="@+id/textTop"
         android:layout_width="match_parent"
-        android:layout_height="50%"
-        android:layout_gravity="top"
+        android:layout_height="0dp"
         android:gravity="bottom|center_horizontal"
         android:text="0"
         android:textSize="72sp"
         android:textColor="@color/white"
-        android:clipToOutline="true" />
+        android:clipToOutline="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/divider" />
 
-    <!-- Static bottom half -->
+    <!-- Divider -->
+    <View
+        android:id="@+id/divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- Static bottom half: shows current digit, clipped to bottom 50% -->
     <TextView
         android:id="@+id/textBottom"
         android:layout_width="match_parent"
-        android:layout_height="50%"
-        android:layout_gravity="bottom"
+        android:layout_height="0dp"
         android:gravity="top|center_horizontal"
         android:text="0"
         android:textSize="72sp"
         android:textColor="@color/digit_bottom"
-        android:clipToOutline="true" />
+        android:clipToOutline="true"
+        app:layout_constraintTop_toBottomOf="@id/divider"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
-    <!-- Divider line -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_gravity="center_vertical"
-        android:background="@color/divider" />
-
-    <!-- Animated flip top (old value folding down) -->
+    <!-- Animated: old value folding down (top half) -->
     <TextView
         android:id="@+id/textFlipTop"
         android:layout_width="match_parent"
-        android:layout_height="50%"
-        android:layout_gravity="top"
+        android:layout_height="0dp"
         android:gravity="bottom|center_horizontal"
         android:text="0"
         android:textSize="72sp"
         android:textColor="@color/white"
-        android:visibility="gone" />
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/divider" />
 
-    <!-- Animated flip bottom (new value unfolding) -->
+    <!-- Animated: new value unfolding (bottom half) -->
     <TextView
         android:id="@+id/textFlipBottom"
         android:layout_width="match_parent"
-        android:layout_height="50%"
-        android:layout_gravity="bottom"
+        android:layout_height="0dp"
         android:gravity="top|center_horizontal"
         android:text="0"
         android:textSize="72sp"
         android:textColor="@color/digit_bottom"
-        android:visibility="gone" />
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/divider"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
-</FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
